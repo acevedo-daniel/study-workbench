@@ -1,0 +1,11 @@
+# Sistema operativo/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secretos
+.env
+.env.*
+*.pem
+*.key
