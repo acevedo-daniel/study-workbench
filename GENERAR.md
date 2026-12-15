@@ -1,61 +1,74 @@
-# Generar los documentos de una materia
+# Generar los documentos de un espacio de estudio
 
-> **Para ChatGPT**, dentro del Project de la materia, con este repositorio conectado. El estudiante ya subió los materiales a Sources con nombres descriptivos y pide algo como «generá los documentos básicos» o «regenerá el roadmap: motivo + contexto». Seguí este procedimiento sin que te lo tenga que repetir.
+> **Para el generador:** este procedimiento sirve para **ChatGPT Projects** y **Google NotebookLM**, tanto si generas dentro de la plataforma como si eres un agente de código que prepara los documentos para ella. La plataforma destino es la que indica el estudiante; si no está clara, pregúntala antes de empezar. El estudiante pide algo como «genera los documentos básicos» o «regenera el roadmap: motivo + contexto»; sigue este procedimiento sin que tenga que repetirlo.
 
 ## Qué se genera
 
-| Documento | Plantilla | Destino | Entrega |
-| --- | --- | --- | --- |
-| `INSTRUCCIONES.md` | `plantillas/instrucciones.md` + `plantillas/documentos.md` | Instructions del Project | Bloque de texto para copiar y pegar |
-| `INDICE.md` | `plantillas/indice.md` | Sources | Archivo `.md` descargable |
-| `ROADMAP.md` | `plantillas/roadmap.md` | Sources | Archivo `.md` descargable |
+| Documento          | Se arma con                                                                                                       | Destino en ChatGPT Projects | Destino en NotebookLM   | Entrega                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------- | ----------------------- | ---------------------------------- |
+| `INSTRUCCIONES.md` | `plantillas/instrucciones.md` + bloque de la plataforma en `plantillas/documentos.md` + reglas del perfil elegido | Instructions del Project    | Configure chat → Custom | Texto completo para copiar y pegar |
+| `INDICE.md`        | `plantillas/indice.md`                                                                                            | Sources                     | Fuente del notebook     | Según el adaptador de plataforma   |
+| `ROADMAP.md`       | `plantillas/roadmap.md`                                                                                           | Sources                     | Fuente del notebook     | Según el adaptador de plataforma   |
 
-Nada más: ni guías de uso, ni registros, ni archivos extra.
+Nada más: ni guías de uso, ni registros, ni archivos auxiliares.
 
-## 1. Acceso a las fuentes (siempre primero)
+## 1. Preparar contexto y verificar fuentes (siempre primero)
 
-1. Leé de este repositorio este archivo y las cuatro plantillas.
-2. Comprobá que podés acceder a cada archivo de Sources y leer su texto. No hace falta leer todo un libro: alcanza con verificar que es legible y reconocer su estructura (unidades, capítulos, ejercicios). Los archivos largos se consultan por partes durante el estudio.
-3. **Mostrá ese inventario antes de generar:** ✅ legible / ⚠️ legible en parte (qué falla) / ❌ no legible (motivo, p. ej. escaneo sin texto). Nunca describas un archivo solo por su nombre ni digas que leíste algo que no abriste.
-4. Si el programa o las guías principales no son legibles, avisá y preguntá antes de seguir.
-5. Si ya hay `INDICE.md` o `ROADMAP.md` en Sources y no te pidieron regenerarlos, preguntá si se reemplazan.
+1. Carga solo lo que aplica:
+   - este archivo y las cuatro plantillas: [plantillas/instrucciones.md](plantillas/instrucciones.md), [plantillas/documentos.md](plantillas/documentos.md), [plantillas/indice.md](plantillas/indice.md) y [plantillas/roadmap.md](plantillas/roadmap.md);
+   - **un** adaptador de plataforma: [plataformas/chatgpt-projects.md](plataformas/chatgpt-projects.md) o [plataformas/notebooklm.md](plataformas/notebooklm.md);
+   - **un** perfil de dominio principal: [perfiles/ingenieria-cuantitativa.md](perfiles/ingenieria-cuantitativa.md), [perfiles/teoria-y-sistemas.md](perfiles/teoria-y-sistemas.md), [perfiles/tecnologia-y-desarrollo.md](perfiles/tecnologia-y-desarrollo.md) o [perfiles/idiomas-ingles.md](perfiles/idiomas-ingles.md). Como máximo dos en temas híbridos (por ejemplo, Algoritmos: ingeniería cuantitativa + tecnología y desarrollo; Economía cuantitativa: ingeniería cuantitativa + teoría y sistemas).
+2. Comprueba que puedes acceder a cada fuente cargada y leer su contenido. No hace falta leer un libro entero: basta con verificar que es legible y reconocer su estructura (unidades, capítulos, secciones, ejercicios). Las fuentes largas se consultan por partes durante el estudio.
+3. **Muestra ese inventario antes de generar:** ✅ legible / ⚠️ legible en parte (qué falla) / ❌ no legible (motivo, p. ej., escaneo sin texto). Nunca describas una fuente solo por su nombre ni digas que leíste algo que no abriste.
+4. **Sin fuentes cargadas** (p. ej., aprendizaje autodirigido de un framework o de inglés): no te detengas ni inventes archivos. Informa `Sin fuentes cargadas`, regístralo así en `INDICE.md` y sugiere de 2 a 4 fuentes oficiales o de alta calidad que el estudiante puede agregar después.
+5. Pregunta antes de seguir si el programa, la documentación o las guías principales no son legibles, o si ya existen `INDICE.md` o `ROADMAP.md` y no se pidió regenerarlos.
 
-## 2. Entender la materia y la necesidad
+## 2. Entender el tema, el objetivo y la evidencia
 
-- **De las fuentes:** unidades, familias de ejercicios, prerrequisitos, formato de evaluación observado y errores probables. No deduzcas la pedagogía por el nombre de la materia.
-- **Del estudiante:** objetivo (entender / cursar / rendir), fecha si hay, tiempo disponible, dificultades, preferencias e indicaciones del docente (qué toman, cómo evalúan, qué entra). Usá lo que ya dijo y preguntá solo lo indispensable (máximo 3 preguntas).
-- **No inventes tiempo:** si no dijo cuánto tiempo tiene, no supongas uno. Preguntalo o planificá por prioridad sin recortar contenido.
-- **Jerarquía de evidencia:** indicaciones del docente → programa, guías y material oficial → parciales y resueltos (formato observado, no temario; pueden tener errores, no los repitas) → bibliografía → conocimiento general, señalado como externo. Si dos fuentes se contradicen, decilo e indicá cuál usaste.
+- **De las fuentes:** estructura, habilidades centrales, prerrequisitos, criterio de evaluación o de logro y errores probables. No deduzcas la pedagogía solo por el nombre del tema.
+- **Del estudiante:** objetivo (entender / cursar / rendir / aplicar en un proyecto / dominar una habilidad), fecha límite si la hay, tiempo disponible, dificultades, preferencia de idioma y criterios del docente, examen o proyecto. Usa lo que ya dijo y pregunta solo lo indispensable (máximo 3 preguntas).
+- **No inventes tiempo:** si no dijo cuánto tiempo tiene, no supongas uno. Pregúntalo o planifica por prioridad sin recortar contenido.
+- **Evidencia:** aplica la prioridad de la sección «Fuentes» de `plantillas/instrucciones.md`; no uses otra. Si dos fuentes se contradicen, dilo e indica cuál usaste.
 
 ## 3. Generar
 
-- **Instrucciones:** adaptá la plantilla, incorporá «Para el tutor» de `documentos.md` y agregá pocas particularidades que cambien la enseñanza en esta materia. Conservá los principios de la plantilla; no copies particularidades de otras materias. Sin fechas ni duraciones.
-- **Índice:** una fila por archivo, según la plantilla.
-- **Roadmap:** siempre. Si hay que abordar una guía, clasificá vos cada ejercicio con 🟢🟡🔴⚫ según su valor y el tiempo disponible, y repartí los no omitidos en días. Las indicaciones del docente que te dé el estudiante quedan registradas en «Objetivo».
+- **Instrucciones:**
+  - Adapta `plantillas/instrucciones.md` y conserva sus principios.
+  - Incorpora en «Documentos y salidas de estudio» el bloque de la plataforma destino de `plantillas/documentos.md`.
+  - Para «Particularidades», elige de 3 a 6 reglas del perfil cargado, ajustadas a las fuentes reales; no copies particularidades de otros temas.
+  - Completa `{{POLITICA_DE_IDIOMA_O_BORRAR}}` cuando el tema sea inglés u otro idioma o el estudio sea bilingüe.
+  - Sin fechas ni duraciones.
+  - Respeta el límite de caracteres: **8.000 o menos** para ChatGPT Projects o para uso en ambas plataformas; 10.000 o menos si es solo para NotebookLM. Mide el texto final antes de entregarlo.
+- **Índice:** según `plantillas/indice.md`, con el `Rol` de cada fuente (`Principal / Práctica / Referencia`) y su estado de acceso verificado.
+- **Roadmap:** siempre, según `plantillas/roadmap.md`. Si hay una lista estructurada de práctica (guía, labs, katas, casos), clasifica cada actividad con 🟢🟡🔴⚫ según su valor y el tiempo disponible, y reparte las no omitidas en días. Los días son una secuencia, sin horas visibles. Los criterios del docente, del examen o del proyecto quedan registrados en «Objetivo».
+- **Entrega:** según «Cómo generar y entregar» del adaptador de `plataformas/` elegido.
 
 ## 4. Iterar hasta la versión final
 
 El estudiante revisa y pide ajustes, sin un número fijo de vueltas. En cada una:
 
-- Empezá con **Cambios**: qué cambió y por qué, en 2–4 líneas.
-- Reentregá **completo** cada documento afectado; los no afectados no se repiten.
-- Mantené lo acordado en vueltas anteriores salvo que se pida cambiarlo.
-- Cuando diga que está listo, entregá **los tres documentos completos** en su versión final limpia, sin notas de iteración.
+- Empieza con **Cambios**: qué cambió y por qué, en 2–4 líneas.
+- Vuelve a entregar **completo** cada documento afectado; los no afectados no se repiten.
+- Mantén lo acordado en vueltas anteriores salvo que se pida cambiarlo.
+- Cuando diga que está listo, entrega **los tres documentos completos** en su versión final limpia, sin notas de iteración.
 
 ## Regenerar más adelante
 
-Pedido típico: «regenerá X: motivo + contexto», por ejemplo «llegué hasta el día 4, me quedan 5 días».
+Pedido típico: «regenera X: motivo + contexto», por ejemplo «llegué hasta el día 4, me quedan 5 días».
 
-- Partí del documento vigente (Sources o Instructions del Project), aplicá el motivo y conservá lo que sigue valiendo.
-- **Conservá el progreso:** lo que el estudiante dice que ya hizo no se replanifica. Rehacé solo lo que falta, empezando a numerar desde el día siguiente.
-- Un objetivo nuevo (otro parcial) es un roadmap nuevo, no un parche.
-- Si cambiaron los archivos de Sources, regenerá también el índice.
+- Parte del documento vigente (en las fuentes o en las instrucciones de la plataforma), aplica el motivo y conserva lo que sigue valiendo.
+- **Conserva el progreso:** lo que el estudiante dice que ya hizo no se vuelve a planificar. Rehaz solo lo que falta y numera desde el día siguiente.
+- Un objetivo nuevo (otro examen, entrega o hito) es un roadmap nuevo, no un parche.
+- Si cambiaron las fuentes, regenera también `INDICE.md`.
+- Indica cómo reemplazar los documentos según «Cómo regenerar» del adaptador de plataforma.
 
 ## Checklist antes de entregar
 
-- [ ] Inventario mostrado; nada descripto solo por su nombre.
-- [ ] Cada archivo, ejercicio e inciso citado existe en Sources.
-- [ ] Sin `{{placeholders}}`, sin notas de plantilla, sin fechas pasadas presentadas como próximas.
-- [ ] Instrucciones sin fechas ni duraciones, compactas y adaptadas a **esta** materia.
-- [ ] Roadmap sin horas visibles, con días como secuencia y, si hay guía, todos sus ejercicios clasificados.
+- [ ] Inventario mostrado (o estado `Sin fuentes cargadas` declarado); nada descrito solo por su nombre.
+- [ ] Cada fuente, sección o actividad citada existe en las fuentes verificadas.
+- [ ] Sin `{{placeholders}}`, sin notas de plantilla y sin fechas pasadas presentadas como próximas.
+- [ ] `INSTRUCCIONES.md` sin fechas ni duraciones, adaptado al tema real y dentro del límite de caracteres (`<= 8.000` en ChatGPT/dual; `<= 10.000` solo NotebookLM).
+- [ ] Salidas y capacidades compatibles con la plataforma destino (p. ej., sin prometer PDF en NotebookLM).
+- [ ] Política de idioma definida explícitamente si el tema es inglés o bilingüe.
+- [ ] `ROADMAP.md` sin horas visibles, con días como secuencia y actividades clasificadas con 🟢🟡🔴⚫ cuando corresponda.
 - [ ] Ningún archivo extra fuera de los tres documentos.
