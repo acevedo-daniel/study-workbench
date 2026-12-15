@@ -29,7 +29,8 @@ jobs:
         run: python3 scripts/validate_workbench.py
 
       - name: Validate CI workflow YAML
-        run: ruby -e 'require "yaml"; YAML.load_file(".github/workflows/ci.yml"); puts "valid: .github/workflows/ci.yml"'
+        run: |
+          ruby -e 'require "yaml"; YAML.load_file(".github/workflows/ci.yml"); puts "valid: .github/workflows/ci.yml"'
 
   ci-gate:
     name: CI Gate
