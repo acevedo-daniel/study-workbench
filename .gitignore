@@ -1,11 +1,19 @@
-# Sistema operativo/editor
+# Local working space: plans, audits, disposable files (never linked from tracked docs)
+local-docs/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Personal agent configuration
+CLAUDE.local.md
+.claude/settings.local.json
+
+# OS and editor files
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# Secretos
-.env
-.env.*
-*.pem
-*.key
