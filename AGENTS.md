@@ -1,37 +1,77 @@
-# AGENTS.md — Study Workbench
+# Study Workbench - Agent Instructions
 
-**Si sos ChatGPT generando o regenerando una materia:** seguí [`GENERAR.md`](GENERAR.md); este archivo no aplica. Lo que sigue es para quien mantiene el repositorio.
+**If you are an AI tutor/generator creating or regenerating a study workspace:** follow [GENERAR.md](GENERAR.md); this file is for repository maintainers.
 
-## Misión
+## Project
 
-Fuente versionada del método para configurar ChatGPT Projects de estudio. Solo contiene lo común; lo de cada materia se genera y vive en su Project. Priorizá la experiencia de aprendizaje por encima de la cantidad de documentos, reglas o automatizaciones.
+`study-workbench` is a versioned, zero-dependency methodology and template set for setting up multidisciplinary AI study workspaces in ChatGPT Projects and Google NotebookLM. It is guided by the principle *standardize structure and quality; adapt pedagogy to each domain*.
 
-**Principio:** estandarizar formato y calidad; no uniformar la pedagogía entre materias.
+## Commands
 
-## Dónde vive cada cosa
+| Task                     | Command                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------- |
+| Verify (mirrors CI Gate) | `python scripts/validate_workbench.py` (`python3` where `python` is unavailable) |
 
-Cada regla vive en un solo archivo. Cambiala ahí y no la copies a otro.
+## Key paths
 
-| Archivo | Única fuente de |
-| --- | --- |
-| `plantillas/instrucciones.md` | Reglas pedagógicas y preferencias del estudiante |
-| `plantillas/documentos.md` | Formato de los PDF (independiente de la pedagogía) |
-| `plantillas/roadmap.md`, `plantillas/indice.md` | Formato de los documentos de Sources |
-| `GENERAR.md` | Procedimiento de generación, iteración y regeneración; jerarquía de evidencia; checklist |
-| `README.md` | Flujo de uso para el estudiante y límites de la plataforma |
+Every rule lives in one file; update it at its source rather than copying it.
 
-Si cambia el flujo, actualizá `GENERAR.md` y `README.md` juntos.
+| File                            | Single source of truth for                                                   |
+| ------------------------------- | ---------------------------------------------------------------------------- |
+| `plantillas/instrucciones.md`   | Core pedagogical rules, evidence priority, and protected student preferences |
+| `plantillas/documentos.md`      | Platform-specific study output presets and export constraints                |
+| `plantillas/indice.md`          | Source inventory schema (`INDICE.md`), source roles, and no-sources handling |
+| `plantillas/roadmap.md`         | Sequence-based study roadmap schema (`ROADMAP.md`) and `🟢🟡🔴⚫` marks      |
+| `perfiles/*.md`                 | On-demand domain adaptation profiles (quantitative, theory, dev, English)    |
+| `plataformas/*.md`              | Platform adapters for ChatGPT Projects and Google NotebookLM                 |
+| `GENERAR.md`                    | End-to-end generation, iteration, and regeneration workflow and checklist    |
+| `README.md`                     | Public repository overview, platform comparison, and student quick start     |
+| `scripts/validate_workbench.py` | Zero-dependency repository hygiene, link, voseo, and character-budget checks |
 
-## Cómo se usa (no lo rompas)
+If the generation or study workflow changes, update `GENERAR.md`, the affected `plataformas/*.md`, and `README.md` together.
 
-- Los materiales ya están en Sources. ChatGPT genera `INSTRUCCIONES.md` (se pega), `INDICE.md` y `ROADMAP.md` (se suben a Sources), en varias vueltas hasta la versión final.
-- El chat **no puede editar Sources**: todo cambio es una regeneración que pide el estudiante («llegué hasta acá, me queda esto»). No diseñes secciones que se actualicen durante el estudio (estados, registros de progreso).
-- Cada día es un chat nuevo y el anterior puede borrarse: la continuidad no depende de la memoria entre chats.
-- Las Instructions son lo único siempre presente: mantenelas compactas y sin datos temporales.
+## Technology
 
-## Cambios a este repositorio
+- **Templates & workflows:** Markdown in neutral Spanish (`tú`), with an explicit configurable language policy slot for English or bilingual study.
+- **Maintainer & public docs:** Markdown in clear professional English.
+- **Validation:** Python 3 standard library script (`scripts/validate_workbench.py`, zero external dependencies).
+- **CI:** GitHub Actions (`Quality` and `CI Gate`).
 
-- Cambios pequeños, legibles y fáciles de revertir.
-- Antes de cambiar una regla común, justificá qué problema repetido resuelve y qué materia podría salir perjudicada. Una adaptación de una materia no pasa a ser regla general sin evidencia de que se repite.
-- Las preferencias del estudiante en `plantillas/instrucciones.md` (sin presión temporal, bloques interactivos, modalidades, formulario a la vista, clasificación 🟢🟡🔴⚫) no se quitan ni se suavizan sin que el estudiante lo pida.
-- Sin carpetas por materia, scripts ni dependencias. Nunca subas material de cátedra, datos personales ni credenciales.
+## Code rules
+
+- Every rule lives in one file; update it at its source rather than copying it.
+- Respect platform constraints: ChatGPT Projects caps Instructions at 8,000 characters and cannot edit Sources from chat; NotebookLM caps Configure chat at 10,000 characters and cannot compile PDFs from chat. Never design live-updating progress tables or state logs inside Sources.
+- Preserve core student preferences in `plantillas/instrucciones.md` (zero time pressure, interactive chunked blocks, `Demostración → Guiado → Autónomo`, visible topic reference/formula sheet, `🟢🟡🔴⚫` classification, stepped first-error correction) unless the user explicitly asks to change them.
+- Keep the `plantillas/instrucciones.md` body plus either platform export block in `plantillas/documentos.md` at or below 6,200 characters.
+- Require evidence of a recurring cross-domain need before promoting a domain-specific adaptation into core templates.
+- Keep the repository free of subject folders, external dependencies, course materials, personal data, and credentials.
+- Text hygiene: UTF-8 without BOM, LF endings (CRLF only for `.ps1`, `.cmd`, `.bat`), no trailing whitespace, single final newline, at most one H1 outside code fences (import-only shims have none), no skipped heading levels, language tag on every code fence, aligned Markdown tables.
+
+## Always
+
+- Run the Verify command before reporting work as done; never claim a check passed unless it ran.
+- If the same check fails after two fix attempts, stop and report the command, the output, and your hypothesis.
+- Never weaken, skip, or retry a check to make it pass.
+- Engineering artifacts (code, maintainer/public docs, branches, commits, PRs) are in English; study workflows, templates, domain profiles, and platform adapters are in neutral Spanish (`tú`).
+- Planning labels (phase, task, and milestone numbers) never appear in branches, commits, PRs, files, or identifiers.
+- Current repository files are evidence of what exists; never cite unverified paths or claim behavior from uninspected files.
+- `local-docs/` is git-ignored and never linked from tracked files: active plans in `execution/`, issue drafts in `issues/`, human-kept material in `keep/`, and every other agent-written file (scripts, PR text, screenshots, build output) in `tmp/`. Deleting `tmp/` contents, plans whose PRs merged, and posted issue drafts needs no confirmation; never delete `keep/`.
+
+## Ask before
+
+- Changing CI workflows, repository settings, or branch protection.
+- Deleting tracked files.
+- Weakening or removing protected student preferences.
+- Adding, removing, or upgrading external dependencies.
+- Creating Git branches, commits, pushes, or pull requests that were not requested.
+
+## Skills
+
+| Work                                                 | Skill                 |
+| ---------------------------------------------------- | --------------------- |
+| Plan a feature, phase, or refactor                   | `plan-implementation` |
+| Implement a planned task, fix, or feature            | `implement-task`      |
+| Set up or change CI or protect main                  | `setup-ci`            |
+| Branch, commit, PR, or merge text                    | `git-delivery`        |
+| Bootstrap or audit this project against the playbook | `apply-playbook`      |
+| Record a recurring agent mistake                     | `record-lesson`       |
