@@ -73,7 +73,7 @@ Platform limits change over time; each adapter in `plataformas/` tells the gener
 1. Create a Project and upload the subject's sources with descriptive names (syllabus, theory, practice sheets, past exams, official docs).
 2. In a new chat inside the Project, with this repository connected or its files attached, ask the generator to follow `GENERAR.md`:
 
-   > Sigue `GENERAR.md` del study-workbench y genera los documentos básicos de [tema] para ChatGPT Projects. Objetivo: [entender / rendir / aplicar en un proyecto]. Tiempo: [lo que tengas]. Me cuesta [tema].
+   > Sigue `GENERAR.md` del study-workbench y genera los documentos básicos de [materia o tema] para ChatGPT Projects. Objetivo: [entender / rendir / aplicar en un proyecto]. Tiempo: [lo que tengas]. Me cuesta [subtema o dificultad].
 
 3. Review the source inventory, then iterate until the three documents are final.
 4. Paste `INSTRUCCIONES.md` into the Project Instructions and upload `INDICE.md` and `ROADMAP.md` to Sources.
@@ -81,11 +81,14 @@ Platform limits change over time; each adapter in `plataformas/` tells the gener
 
 ### Google NotebookLM
 
-1. Create a notebook and add the subject's sources: PDFs, Google Docs, web URLs, YouTube links, or audio.
-2. Generate the documents either directly in NotebookLM (add `GENERAR.md`, `plantillas/`, one profile, and `plataformas/notebooklm.md` as temporary sources) or in ChatGPT or a coding agent with `plataforma: NotebookLM`.
+1. Create a notebook and add the subject's sources: PDFs, Google Docs, web URLs, YouTube links, or audio. For self-directed topics without course files, add 2–4 initial sources (such as official docs or reference videos) because NotebookLM grounds answers in loaded sources.
+2. Generate the documents either directly in NotebookLM (add `GENERAR.md`, `plantillas/`, one profile, and `plataformas/notebooklm.md` as temporary sources) or in ChatGPT or a coding agent with `plataforma: NotebookLM`:
+
+   > Sigue `GENERAR.md` del study-workbench y genera los documentos básicos de [materia o tema] para Google NotebookLM. Objetivo: [entender / rendir / aplicar en un proyecto]. Tiempo: [lo que tengas]. Me cuesta [subtema o dificultad].
+
 3. Paste `INSTRUCCIONES.md` into **Configure chat → Custom**.
-4. Save `INDICE.md` and `ROADMAP.md` as sources (**Save to note → Convert to source**, or upload them) and remove any temporary workbench sources.
-5. Check only the sources for the current session, use **Studio** for focused study aids, and regenerate when the scope shifts.
+4. Save `INDICE.md` and `ROADMAP.md` as separate sources (**Save to note → Convert to source** from separate turns, or paste each one as its own copied-text source) and remove any temporary workbench sources.
+5. Check only the sources for the current session (listed in `ROADMAP.md`), use **Studio** for focused study aids, and regenerate when the scope shifts.
 
 ## Quality
 
@@ -93,7 +96,7 @@ Platform limits change over time; each adapter in `plataformas/` tells the gener
 python scripts/validate_workbench.py
 ```
 
-`Verify` and the `CI Gate` workflow run the same zero-dependency validator, which checks required files, text and Markdown hygiene, internal links, neutral Spanish in study files, and the instruction character budget.
+`Verify` and the `CI Gate` workflow run the same zero-dependency validator, which checks required files, text and Markdown hygiene (including aligned tables and `@AGENTS.md` shims), internal links, neutral Spanish in study files, and the instruction character budget.
 
 ## Contributions
 

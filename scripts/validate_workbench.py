@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,11 +62,16 @@ HEADING_RE = re.compile(r"^(#{1,6})\s+(.+)$")
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 VOSEO_RE = re.compile(
-    r"\b(Sos|Segu\u00ed|Sub\u00ed|Peg\u00e1|Ped\u00ed|Explic\u00e1|"
-    r"Acompa\u00f1\u00e1s|Dec\u00ed|Haceme|Tomame)\b",
+    r"\b(vos|sos|ten\u00e9s|pod\u00e9s|quer\u00e9s|hac\u00e9s|sab\u00e9s|"
+    r"segu\u00ed|sub\u00ed|peg\u00e1|ped\u00ed|explic\u00e1|"
+    r"acompa\u00f1\u00e1s|dec\u00ed|haceme|tomame|decime|contame|pasame|"
+    r"us\u00e1|copi\u00e1|borr\u00e1|agreg\u00e1|eleg\u00ed|dej\u00e1|"
+    r"mostr\u00e1|revis\u00e1|mir\u00e1|pon\u00e9|ven\u00ed|fijate|"
+    r"empez\u00e1|busc\u00e1|guard\u00e1)\b",
     re.IGNORECASE,
 )
 
+EXPORT_PLACEHOLDER = "{{SECCION_EXPORTACION_DE_plantillas/documentos.md}}"
 MAX_BASE_INSTRUCTION_CHARS = 6200
 
 
@@ -129,17 +135,58 @@ def _is_ignored_link(target: str) -> bool:
     )
 
 
+def _check_table_block(
+    rel_path: str,
+    start_lineno: int,
+    block: list[str],
+    errors: list[str],
+) -> None:
+    """Verify pipe positions align visually across rows of a Markdown table."""
+    if len(block) < 2:
+        return
+    expected_positions: list[int] | None = None
+    for offset, row in enumerate(block):
+        if not (row.startswith("|") and row.endswith("|")):
+            errors.append(
+                f"{rel_path}:{start_lineno + offset}: Markdown table row must start and end with '|'"
+            )
+            return
+        positions: list[int] = []
+        col = 0
+        chars = list(row)
+        for idx, ch in enumerate(chars):
+            if ch == "|":
+                positions.append(col)
+            if ch == "\ufe0f":
+                continue
+            char_width = 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
+            if idx + 1 < len(chars) and chars[idx + 1] == "\ufe0f":
+                char_width = 2
+            col += char_width
+        if expected_positions is None:
+            expected_positions = positions
+        elif positions != expected_positions:
+            errors.append(
+                f"{rel_path}:{start_lineno + offset}: unaligned Markdown table row"
+            )
+
+
 def check_markdown(rel_path: str, text: str, errors: list[str]) -> None:
-    """Validate Markdown headings, code-fence tags, and internal links."""
+    """Validate Markdown headings, code-fence tags, tables, shims, and internal links."""
     fence_char: str | None = None
     fence_len = 0
     h1_count = 0
     prev_heading_level = 0
     base_dir = (ROOT / rel_path).parent
+    table_start = 0
+    table_block: list[str] = []
 
     for lineno, line in enumerate(text.splitlines(), start=1):
         fence_match = FENCE_RE.match(line)
         if fence_match:
+            if table_block:
+                _check_table_block(rel_path, table_start, table_block, errors)
+                table_block = []
             marker, info = fence_match.group(1), fence_match.group(2).strip()
             if fence_char is None:
                 fence_char = marker[0]
@@ -153,6 +200,14 @@ def check_markdown(rel_path: str, text: str, errors: list[str]) -> None:
 
         if fence_char is not None:
             continue
+
+        if line.startswith("|"):
+            if not table_block:
+                table_start = lineno
+            table_block.append(line)
+        elif table_block:
+            _check_table_block(rel_path, table_start, table_block, errors)
+            table_block = []
 
         heading_match = HEADING_RE.match(line)
         if heading_match:
@@ -195,12 +250,17 @@ def check_markdown(rel_path: str, text: str, errors: list[str]) -> None:
                     f"{rel_path}:{lineno}: broken relative link '{file_part}'"
                 )
 
+    if table_block:
+        _check_table_block(rel_path, table_start, table_block, errors)
+
     if fence_char is not None:
         errors.append(f"{rel_path}: unclosed fenced code block")
 
     if rel_path in SHIM_FILES:
         if h1_count != 0:
             errors.append(f"{rel_path}: import-only shim must have 0 H1 headings")
+        if text.strip() != "@AGENTS.md":
+            errors.append(f"{rel_path}: import-only shim must contain only '@AGENTS.md'")
     elif h1_count != 1:
         errors.append(f"{rel_path}: expected 1 H1 heading, found {h1_count}")
 
@@ -241,6 +301,12 @@ def check_instruction_budget(errors: list[str]) -> tuple[int, int, int] | None:
         return None
 
     body = instr_text.split("\n---\n", 1)[1].strip()
+    if EXPORT_PLACEHOLDER not in body:
+        errors.append(
+            f"plantillas/instrucciones.md: missing '{EXPORT_PLACEHOLDER}' placeholder"
+        )
+        return None
+
     chatgpt_block = _extract_platform_block(docs_text, "ChatGPT Projects")
     nlm_block = _extract_platform_block(docs_text, "Google NotebookLM")
 
@@ -255,8 +321,8 @@ def check_instruction_budget(errors: list[str]) -> tuple[int, int, int] | None:
     if chatgpt_block is None or nlm_block is None:
         return None
 
-    chatgpt_total = len(body) + len(chatgpt_block)
-    nlm_total = len(body) + len(nlm_block)
+    chatgpt_total = len(body.replace(EXPORT_PLACEHOLDER, chatgpt_block, 1))
+    nlm_total = len(body.replace(EXPORT_PLACEHOLDER, nlm_block, 1))
 
     if chatgpt_total > MAX_BASE_INSTRUCTION_CHARS:
         errors.append(

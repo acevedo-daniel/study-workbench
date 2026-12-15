@@ -4,9 +4,9 @@
 >
 > **Sin fuentes cargadas:** reemplaza la tabla por la línea `Sin fuentes cargadas.` y lista en «Notas» de 2 a 4 fuentes recomendadas (documentación oficial, programa o referencias de calidad) que el estudiante puede agregar después.
 
-| Fuente                     | Tipo                                                                                                                                         | Unidad / módulo   | Rol                                   | Contenido verificado                                               | Acceso                                                          |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------- |
-| {{nombre exacto o título}} | {{Programa / Guía / Teoría / Parcial / Resuelto / Documentación oficial / Código / Artículo / Video / Audio / Apunte / Bibliografía / Otro}} | {{U1, módulo 2…}} | {{Principal / Práctica / Referencia}} | {{qué hay: ejercicios 1–24, capítulos 1–12, secciones de la API…}} | {{✅ legible / ⚠️ en parte: qué falla / ❌ no legible: motivo}} |
+| Fuente                     | Tipo                                                                                                                                         | Unidad / módulo   | Rol                                   | Contenido verificado                                               | Acceso                                                                  |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| {{nombre exacto o título}} | {{Programa / Guía / Teoría / Parcial / Resuelto / Documentación oficial / Código / Artículo / Video / Audio / Apunte / Bibliografía / Otro}} | {{U1, módulo 2…}} | {{Principal / Práctica / Referencia}} | {{qué hay: ejercicios 1–24, capítulos 1–12, secciones de la API…}} | {{✅ legible / ⚠️ legible en parte: qué falla / ❌ no legible: motivo}} |
 
 ## Notas
 

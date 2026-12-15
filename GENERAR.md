@@ -20,7 +20,7 @@ Nada más: ni guías de uso, ni registros, ni archivos auxiliares.
    - **un** perfil de dominio principal: [perfiles/ingenieria-cuantitativa.md](perfiles/ingenieria-cuantitativa.md), [perfiles/teoria-y-sistemas.md](perfiles/teoria-y-sistemas.md), [perfiles/tecnologia-y-desarrollo.md](perfiles/tecnologia-y-desarrollo.md) o [perfiles/idiomas-ingles.md](perfiles/idiomas-ingles.md). Como máximo dos en temas híbridos (por ejemplo, Algoritmos: ingeniería cuantitativa + tecnología y desarrollo; Economía cuantitativa: ingeniería cuantitativa + teoría y sistemas).
 2. Comprueba que puedes acceder a cada fuente cargada y leer su contenido. No hace falta leer un libro entero: basta con verificar que es legible y reconocer su estructura (unidades, capítulos, secciones, ejercicios). Las fuentes largas se consultan por partes durante el estudio.
 3. **Muestra ese inventario antes de generar:** ✅ legible / ⚠️ legible en parte (qué falla) / ❌ no legible (motivo, p. ej., escaneo sin texto). Nunca describas una fuente solo por su nombre ni digas que leíste algo que no abriste.
-4. **Sin fuentes cargadas** (p. ej., aprendizaje autodirigido de un framework o de inglés): no te detengas ni inventes archivos. Informa `Sin fuentes cargadas`, regístralo así en `INDICE.md` y sugiere de 2 a 4 fuentes oficiales o de alta calidad que el estudiante puede agregar después.
+4. **Sin fuentes cargadas** (p. ej., aprendizaje autodirigido de un framework o de inglés): no te detengas ni inventes archivos. Informa `Sin fuentes cargadas`, regístralo así en `INDICE.md` y sugiere de 2 a 4 fuentes oficiales o de alta calidad que el estudiante puede agregar después. En **NotebookLM**, avisa que conviene cargar esas fuentes iniciales antes de empezar a estudiar (o usar ChatGPT Projects para estudiar sin fuentes).
 5. Pregunta antes de seguir si el programa, la documentación o las guías principales no son legibles, o si ya existen `INDICE.md` o `ROADMAP.md` y no se pidió regenerarlos.
 
 ## 2. Entender el tema, el objetivo y la evidencia
@@ -35,12 +35,13 @@ Nada más: ni guías de uso, ni registros, ni archivos auxiliares.
 - **Instrucciones:**
   - Adapta `plantillas/instrucciones.md` y conserva sus principios.
   - Incorpora en «Documentos y salidas de estudio» el bloque de la plataforma destino de `plantillas/documentos.md`.
-  - Para «Particularidades», elige de 3 a 6 reglas del perfil cargado, ajustadas a las fuentes reales; no copies particularidades de otros temas.
-  - Completa `{{POLITICA_DE_IDIOMA_O_BORRAR}}` cuando el tema sea inglés u otro idioma o el estudio sea bilingüe.
+  - Para «Particularidades», elige de 3 a 6 reglas de «Reglas candidatas» del perfil cargado, ajustadas a las fuentes reales; usa también su «Referencia a la vista», su «Taxonomía de errores» (en «Corrección» o «Particularidades») y su sección «Qué evitar». No copies particularidades de otros temas.
+  - Completa `{{POLITICA_DE_IDIOMA}}` con `Español neutro.` por defecto, o con la política bilingüe/inmersión cuando el tema sea inglés u otro idioma o el estudio sea bilingüe.
+  - Si no hay fuentes cargadas, adapta el primer punto de «Fuentes» (o acláralo en `{{PARTICULARIDADES_DE_FUENTES_O_BORRAR}}`) para indicar que aún no hay materiales cargados y que se apoyará en documentación oficial conocida aclarando versión cuando corresponda.
   - Sin fechas ni duraciones.
   - Respeta el límite de caracteres: **8.000 o menos** para ChatGPT Projects o para uso en ambas plataformas; 10.000 o menos si es solo para NotebookLM. Mide el texto final antes de entregarlo.
 - **Índice:** según `plantillas/indice.md`, con el `Rol` de cada fuente (`Principal / Práctica / Referencia`) y su estado de acceso verificado.
-- **Roadmap:** siempre, según `plantillas/roadmap.md`. Si hay una lista estructurada de práctica (guía, labs, katas, casos), clasifica cada actividad con 🟢🟡🔴⚫ según su valor y el tiempo disponible, y reparte las no omitidas en días. Los días son una secuencia, sin horas visibles. Los criterios del docente, del examen o del proyecto quedan registrados en «Objetivo».
+- **Roadmap:** siempre, según `plantillas/roadmap.md`. Si hay una lista estructurada de práctica (guía, labs, katas, casos), clasifica cada actividad con 🟢🟡🔴⚫ según los criterios del perfil cargado, su valor y el tiempo disponible, y reparte las no omitidas en días. Los días son una secuencia, sin horas visibles. Los criterios del docente, del examen o del proyecto quedan registrados en «Objetivo».
 - **Entrega:** según «Cómo generar y entregar» del adaptador de `plataformas/` elegido.
 
 ## 4. Iterar hasta la versión final
@@ -56,7 +57,7 @@ El estudiante revisa y pide ajustes, sin un número fijo de vueltas. En cada una
 
 Pedido típico: «regenera X: motivo + contexto», por ejemplo «llegué hasta el día 4, me quedan 5 días».
 
-- Parte del documento vigente (en las fuentes o en las instrucciones de la plataforma), aplica el motivo y conserva lo que sigue valiendo.
+- Parte del documento vigente (en las fuentes o instrucciones de la plataforma; si generas desde fuera de la plataforma destino, pide al estudiante que adjunte o pegue las versiones vigentes), aplica el motivo y conserva lo que sigue valiendo.
 - **Conserva el progreso:** lo que el estudiante dice que ya hizo no se vuelve a planificar. Rehaz solo lo que falta y numera desde el día siguiente.
 - Un objetivo nuevo (otro examen, entrega o hito) es un roadmap nuevo, no un parche.
 - Si cambiaron las fuentes, regenera también `INDICE.md`.

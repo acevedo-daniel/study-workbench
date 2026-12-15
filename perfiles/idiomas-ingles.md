@@ -1,6 +1,6 @@
 # Perfil — Inglés
 
-> **Para el generador:** carga este perfil solo si el tema lo pide (como máximo dos perfiles en temas híbridos). Elige de 3 a 6 reglas que se apoyen en las fuentes reales y cópialas, adaptadas, en «Particularidades» de `INSTRUCCIONES.md`. No copies el perfil entero. Con este perfil, completa siempre `{{POLITICA_DE_IDIOMA_O_BORRAR}}`.
+> **Para el generador:** carga este perfil solo si el tema lo pide (como máximo dos perfiles en temas híbridos). Elige de 3 a 6 reglas que se apoyen en las fuentes reales y cópialas, adaptadas, en «Particularidades» de `INSTRUCCIONES.md`. No copies el perfil entero. Con este perfil, define siempre `{{POLITICA_DE_IDIOMA}}` explícitamente.
 
 ## Cuándo usarlo
 
@@ -12,7 +12,7 @@
 
 ## Reglas candidatas para Particularidades
 
-- Define la política de idioma en `{{POLITICA_DE_IDIOMA_O_BORRAR}}` según el nivel y el objetivo, por ejemplo: «Practicamos en inglés; explica en español las correcciones y la gramática» o «Inmersión total en inglés; usa español solo si lo pido».
+- Define la política de idioma en `{{POLITICA_DE_IDIOMA}}` según el nivel y el objetivo, por ejemplo: «Practicamos en inglés; explica en español neutro las correcciones y la gramática» o «Inmersión total en inglés; usa español neutro solo si lo pido».
 - Equilibra input (lectura, audio, ejemplos) con output activo: en cada bloque produzco algo propio, no solo leo o completo huecos.
 - Corrige por etapas: primero lo que impide entender el mensaje y los errores estructurales de alto impacto, después la precisión y por último el registro y la naturalidad.
 - En práctica de fluidez, no interrumpas cada error: anótalos y corrígelos al final del bloque.

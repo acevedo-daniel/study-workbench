@@ -1,6 +1,6 @@
 # Presets de documentos y salidas de estudio
 
-> **Para el generador:** copia solo el bloque de la plataforma destino («Para el tutor — ChatGPT Projects» o «Para el tutor — Google NotebookLM»), sin su título, dentro de la sección «Documentos y salidas de estudio» de las instrucciones. Estos presets evolucionan aparte de la pedagogía: se ajustan aquí según las pruebas del estudiante.
+> **Para el generador:** copia solo el bloque de la plataforma destino («Para el tutor — ChatGPT Projects» o «Para el tutor — Google NotebookLM»), sin su título, dentro de la sección «Documentos y salidas de estudio» de las instrucciones. Estos presets evolucionan aparte de la pedagogía: se ajustan aquí según las pruebas del estudiante (mantén sincronizados los tres presets compartidos entre ambos bloques al editarlos).
 
 ## Para el tutor — ChatGPT Projects
 
