@@ -1,6 +1,8 @@
 # {{TEMA_O_MATERIA}} — Índice de fuentes
 
-> **Para el generador (borrar esta nota):** una fila por fuente cargada (sin contar `INDICE.md` ni `ROADMAP.md`). «Contenido verificado» describe lo que comprobaste al abrirla (estructura, unidades, secciones, rango de ejercicios), nunca lo que sugiere el nombre. «Rol» guía qué fuentes activar en NotebookLM y qué priorizar en ChatGPT: **Principal** (base del tema), **Práctica** (ejercicios, labs, exámenes o casos), **Referencia** (consulta puntual). Si se agregan o quitan fuentes, se regenera completo.
+> **Para el generador (borrar esta nota):** incluye una fila por material de estudio del tema. Excluye los archivos del workbench usados para generar el espacio y los tres documentos de configuración (`INSTRUCCIONES.md`, `INDICE.md` y `ROADMAP.md`). Si solo hay archivos excluidos, aplica el caso sin fuentes cargadas.
+>
+> «Contenido verificado» describe lo que comprobaste al abrir la fuente (estructura, unidades, secciones, rango de ejercicios). El nombre por sí solo no demuestra el contenido. «Rol» indica qué activar en NotebookLM y qué priorizar en ChatGPT. Usa **Principal** para la base del tema, **Práctica** para ejercicios, labs, exámenes o casos y **Referencia** para consulta puntual.
 >
 > **Sin fuentes cargadas:** reemplaza la tabla por la línea `Sin fuentes cargadas.` y lista en «Notas» de 2 a 4 fuentes recomendadas (documentación oficial, programa o referencias de calidad) que el estudiante puede agregar después.
 

@@ -5,7 +5,7 @@
 ## Límites y restricciones reales
 
 - **Instructions del Project:** máximo 8.000 caracteres.
-- **Archivos en Sources:** 5 (Free), 25 (Plus) o 40 (Pro, Team y Enterprise), contando `INDICE.md` y `ROADMAP.md`.
+- **Archivos en Sources:** [OpenAI](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) permite 5 por proyecto en Free, 25 en Go y Plus y 40 en Edu, Pro, Business y Enterprise.
 - **Carga:** hasta 10 archivos por tanda.
 - **Formatos:** PDF, documentos de texto, Markdown, hojas de cálculo, presentaciones e imágenes, entre otros.
 - **PDF escaneados:** sin OCR, la extracción de texto puede fallar; detéctalo al revisar cada fuente y regístralo en `INDICE.md`.
@@ -14,11 +14,12 @@
 
 ## Cómo generar y entregar
 
-1. La generación ocurre en un chat dentro del Project, con este repositorio conectado o con `GENERAR.md`, `plantillas/`, el perfil elegido de `perfiles/` y este adaptador adjuntos o pegados.
-2. Entrega `INSTRUCCIONES.md` como texto completo listo para copiar y pegar en las Instructions del Project.
+Antes de subir archivos, reserva dos espacios para `INDICE.md` y `ROADMAP.md`. En Free quedan tres para materiales. Si faltan espacios, combina archivos o prioriza los de rol Principal y Práctica según [plantillas/indice.md](../plantillas/indice.md). Puedes pegar el texto de preparación en el chat.
+
+1. Genera en un chat del Project con este repositorio conectado o con `GENERAR.md`, las plantillas, el perfil y este adaptador adjuntos o pegados. Trátalos como instrucciones de preparación, fuera del inventario del tema.
+2. En la entrega inicial, incluye los tres documentos. Al regenerar, aplica los pasos siguientes solo a los documentos afectados. Entrega `INSTRUCCIONES.md` como texto completo para pegar en las Instructions del Project.
 3. Entrega `INDICE.md` y `ROADMAP.md` como archivos `.md` descargables.
 4. En la sección «Documentos y salidas de estudio» de las instrucciones, usa el bloque «Para el tutor — ChatGPT Projects» de `plantillas/documentos.md` (PDF con verificación de fórmulas).
-5. Si el material supera el límite de archivos, propón cuáles priorizar según su rol en `INDICE.md` (`Principal` y `Práctica` antes que `Referencia`) o cómo combinarlos.
 
 ## Cómo configurar y estudiar
 
@@ -32,13 +33,12 @@
 ## Cómo regenerar
 
 - Regenera cuando cambia el objetivo, se agregan o quitan fuentes, o el plan deja de servir: pídelo en un chat nuevo siguiendo `GENERAR.md`.
-- Reemplaza a mano `ROADMAP.md` e `INDICE.md` en Sources: borra la versión anterior antes de subir la nueva para que no convivan dos.
+- Para cada archivo regenerado, abre la descarga y comprueba que esté completa antes de sustituir la versión anterior en Sources. Si solo cambia `ROADMAP.md`, conserva `INDICE.md`.
 - Si cambian las instrucciones, reemplaza el texto completo de las Instructions; no las edites por partes desde distintas versiones.
-- Los días ya completados no se vuelven a planificar; la numeración continúa desde el día siguiente.
 
 ## Restricciones obligatorias para las instrucciones
 
-- `INSTRUCCIONES.md` final de 8.000 caracteres o menos; mídelo antes de entregar.
+- Mide el texto final según el límite de [GENERAR.md](../GENERAR.md).
 - Sin fechas, duraciones ni estado de progreso: el progreso no puede actualizarse desde el chat.
 - No pidas al tutor que edite, guarde o actualice archivos de Sources.
 - Las salidas exportables son PDF generados en el chat con los presets de `plantillas/documentos.md`, verificando que las fórmulas se vean bien.

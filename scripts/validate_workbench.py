@@ -32,6 +32,7 @@ REQUIRED_FILES = (
     "plataformas/notebooklm.md",
     ".github/workflows/ci.yml",
     "scripts/validate_workbench.py",
+    "scripts/test_validate_workbench.py",
 )
 
 BINARY_EXTENSIONS = {
@@ -72,6 +73,7 @@ VOSEO_RE = re.compile(
 )
 
 EXPORT_PLACEHOLDER = "{{SECCION_EXPORTACION_DE_plantillas/documentos.md}}"
+LANGUAGE_PLACEHOLDER = "{{POLITICA_DE_IDIOMA}}"
 MAX_BASE_INSTRUCTION_CHARS = 6200
 
 
@@ -277,13 +279,26 @@ def check_spanish_voseo(rel_path: str, text: str, errors: list[str]) -> None:
             )
 
 
-def _extract_platform_block(docs_text: str, heading_suffix: str) -> str | None:
-    pattern = re.compile(
-        rf"## Para el tutor \u2014 {re.escape(heading_suffix)}\n(.*?)(?=\n## |\Z)",
-        re.DOTALL,
-    )
-    match = pattern.search(docs_text)
-    return match.group(1).strip() if match else None
+def _extract_platform_block(
+    docs_text: str, platform: str, errors: list[str]
+) -> str | None:
+    heading = f"## Para el tutor — {platform}"
+    sections = re.split(r"(?m)(?=^## )", docs_text)
+    blocks = []
+    for section in sections:
+        title, _, content = section.partition("\n")
+        if title == heading:
+            blocks.append(content.strip())
+
+    if len(blocks) != 1:
+        errors.append(
+            f"plantillas/documentos.md: expected one '{heading}', found {len(blocks)}"
+        )
+        return None
+    if not blocks[0]:
+        errors.append(f"plantillas/documentos.md: empty section '{heading}'")
+        return None
+    return blocks[0]
 
 
 def check_instruction_budget(errors: list[str]) -> tuple[int, int, int] | None:
@@ -295,29 +310,29 @@ def check_instruction_budget(errors: list[str]) -> tuple[int, int, int] | None:
 
     instr_text = instr_path.read_text(encoding="utf-8")
     docs_text = docs_path.read_text(encoding="utf-8")
+    return validate_instruction_templates(instr_text, docs_text, errors)
+
+
+def validate_instruction_templates(
+    instr_text: str, docs_text: str, errors: list[str]
+) -> tuple[int, int, int] | None:
+    """Validate the template inputs and measure each assembled instruction body."""
 
     if "\n---\n" not in instr_text:
         errors.append("plantillas/instrucciones.md: missing '\\n---\\n' separator")
         return None
 
     body = instr_text.split("\n---\n", 1)[1].strip()
-    if EXPORT_PLACEHOLDER not in body:
-        errors.append(
-            f"plantillas/instrucciones.md: missing '{EXPORT_PLACEHOLDER}' placeholder"
-        )
-        return None
+    for token in (LANGUAGE_PLACEHOLDER, EXPORT_PLACEHOLDER):
+        count = body.count(token)
+        if count != 1:
+            errors.append(
+                f"plantillas/instrucciones.md: expected one '{token}' in body, found {count}"
+            )
+            return None
 
-    chatgpt_block = _extract_platform_block(docs_text, "ChatGPT Projects")
-    nlm_block = _extract_platform_block(docs_text, "Google NotebookLM")
-
-    if chatgpt_block is None:
-        errors.append(
-            "plantillas/documentos.md: missing '## Para el tutor \u2014 ChatGPT Projects'"
-        )
-    if nlm_block is None:
-        errors.append(
-            "plantillas/documentos.md: missing '## Para el tutor \u2014 Google NotebookLM'"
-        )
+    chatgpt_block = _extract_platform_block(docs_text, "ChatGPT Projects", errors)
+    nlm_block = _extract_platform_block(docs_text, "Google NotebookLM", errors)
     if chatgpt_block is None or nlm_block is None:
         return None
 
