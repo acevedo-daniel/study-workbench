@@ -10,7 +10,7 @@
 
 | Task                     | Command                                                                          |
 | ------------------------ | -------------------------------------------------------------------------------- |
-| Verify (mirrors CI Gate) | `python scripts/validate_workbench.py` (`python3` where `python` is unavailable) |
+| Verify (local validator) | `python scripts/validate_workbench.py` (`python3` where `python` is unavailable) |
 
 ## Key paths
 

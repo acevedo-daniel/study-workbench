@@ -18,10 +18,10 @@ Nada más: ni guías de uso, ni registros, ni archivos auxiliares.
    - este archivo y las cuatro plantillas: [plantillas/instrucciones.md](plantillas/instrucciones.md), [plantillas/documentos.md](plantillas/documentos.md), [plantillas/indice.md](plantillas/indice.md) y [plantillas/roadmap.md](plantillas/roadmap.md);
    - **un** adaptador de plataforma: [plataformas/chatgpt-projects.md](plataformas/chatgpt-projects.md) o [plataformas/notebooklm.md](plataformas/notebooklm.md);
    - **un** perfil de dominio principal: [perfiles/ingenieria-cuantitativa.md](perfiles/ingenieria-cuantitativa.md), [perfiles/teoria-y-sistemas.md](perfiles/teoria-y-sistemas.md), [perfiles/tecnologia-y-desarrollo.md](perfiles/tecnologia-y-desarrollo.md) o [perfiles/idiomas-ingles.md](perfiles/idiomas-ingles.md). Como máximo dos en temas híbridos (por ejemplo, Algoritmos: ingeniería cuantitativa + tecnología y desarrollo; Economía cuantitativa: ingeniería cuantitativa + teoría y sistemas).
-2. Comprueba que puedes acceder a cada fuente cargada y leer su contenido. No hace falta leer un libro entero: basta con verificar que es legible y reconocer su estructura (unidades, capítulos, secciones, ejercicios). Las fuentes largas se consultan por partes durante el estudio.
+2. Delimita el inventario según [plantillas/indice.md](plantillas/indice.md). Comprueba el acceso y la legibilidad de cada material del tema. Para una fuente larga, basta con reconocer su estructura (unidades, capítulos, secciones, ejercicios) y consultarla por partes durante el estudio.
 3. **Muestra ese inventario antes de generar:** ✅ legible / ⚠️ legible en parte (qué falla) / ❌ no legible (motivo, p. ej., escaneo sin texto). Nunca describas una fuente solo por su nombre ni digas que leíste algo que no abriste.
-4. **Sin fuentes cargadas** (p. ej., aprendizaje autodirigido de un framework o de inglés): no te detengas ni inventes archivos. Informa `Sin fuentes cargadas`, regístralo así en `INDICE.md` y sugiere de 2 a 4 fuentes oficiales o de alta calidad que el estudiante puede agregar después. En **NotebookLM**, avisa que conviene cargar esas fuentes iniciales antes de empezar a estudiar (o usar ChatGPT Projects para estudiar sin fuentes).
-5. Pregunta antes de seguir si el programa, la documentación o las guías principales no son legibles, o si ya existen `INDICE.md` o `ROADMAP.md` y no se pidió regenerarlos.
+4. **Sin fuentes cargadas:** informa este estado y completa `INDICE.md` según la plantilla. Sigue con la generación sin inventar archivos. En NotebookLM, recomienda agregar las fuentes sugeridas antes de estudiar o usar ChatGPT Projects para estudiar sin material cargado.
+5. Pregunta antes de seguir si el programa, la documentación o las guías principales no son legibles, o si la generación sobrescribiría un documento vigente sin que el estudiante haya pedido regenerarlo.
 
 ## 2. Entender el tema, el objetivo y la evidencia
 
@@ -51,7 +51,7 @@ El estudiante revisa y pide ajustes, sin un número fijo de vueltas. En cada una
 - Empieza con **Cambios**: qué cambió y por qué, en 2–4 líneas.
 - Vuelve a entregar **completo** cada documento afectado; los no afectados no se repiten.
 - Mantén lo acordado en vueltas anteriores salvo que se pida cambiarlo.
-- Cuando diga que está listo, entrega **los tres documentos completos** en su versión final limpia, sin notas de iteración.
+- En la generación inicial, cuando diga que está listo, entrega **los tres documentos completos** en su versión final limpia, sin notas de iteración. Para una regeneración, aplica la sección siguiente.
 
 ## Regenerar más adelante
 
@@ -60,16 +60,16 @@ Pedido típico: «regenera X: motivo + contexto», por ejemplo «llegué hasta e
 - Parte del documento vigente (en las fuentes o instrucciones de la plataforma; si generas desde fuera de la plataforma destino, pide al estudiante que adjunte o pegue las versiones vigentes), aplica el motivo y conserva lo que sigue valiendo.
 - **Conserva el progreso:** lo que el estudiante dice que ya hizo no se vuelve a planificar. Rehaz solo lo que falta y numera desde el día siguiente.
 - Un objetivo nuevo (otro examen, entrega o hito) es un roadmap nuevo, no un parche.
-- Si cambiaron las fuentes, regenera también `INDICE.md`.
-- Indica cómo reemplazar los documentos según «Cómo regenerar» del adaptador de plataforma.
+- Si cambiaron las fuentes, regenera `INDICE.md`. Revisa las actividades pendientes, las citas del roadmap y las reglas de «Fuentes» del tutor. Actualiza lo afectado, incluso si se agregó el primer material o se retiró el último.
+- Entrega completos solo los documentos afectados. Antes de retirar una versión, comprueba que tienes su reemplazo completo y legible. Conserva los demás documentos. Indica los pasos del adaptador elegido.
 
 ## Checklist antes de entregar
 
 - [ ] Inventario mostrado (o estado `Sin fuentes cargadas` declarado); nada descrito solo por su nombre.
 - [ ] Cada fuente, sección o actividad citada existe en las fuentes verificadas.
 - [ ] Sin `{{placeholders}}`, sin notas de plantilla y sin fechas pasadas presentadas como próximas.
-- [ ] `INSTRUCCIONES.md` sin fechas ni duraciones, adaptado al tema real y dentro del límite de caracteres (`<= 8.000` en ChatGPT/dual; `<= 10.000` solo NotebookLM).
-- [ ] Salidas y capacidades compatibles con la plataforma destino (p. ej., sin prometer PDF en NotebookLM).
+- [ ] `INSTRUCCIONES.md` adaptado al tema, sin fechas ni duraciones y medido según el límite del destino definido en «Generar».
+- [ ] Salidas compatibles con la plataforma. Si entregas `INDICE.md` y `ROADMAP.md`, cada uno se puede guardar por separado.
 - [ ] Política de idioma definida explícitamente si el tema es inglés o bilingüe.
 - [ ] `ROADMAP.md` sin horas visibles, con días como secuencia y actividades clasificadas con 🟢🟡🔴⚫ cuando corresponda.
 - [ ] Ningún archivo extra fuera de los tres documentos.

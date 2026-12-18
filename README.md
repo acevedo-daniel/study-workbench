@@ -28,7 +28,7 @@ ROADMAP.md        ->  Project Sources        | notebook source
 ChatGPT Projects  /  Google NotebookLM
 ```
 
-Each study session can start without memory of earlier ones, so the stable context lives in the instructions and sources, never in live-edited progress logs. When the goal or sources change, the documents are regenerated and replaced, and the final instructions always stay at or below 8,000 characters.
+Each session can start without memory of earlier ones. Keep stable context in the instructions and sources. When the goal or sources change, regenerate only the affected documents. Check that each new version is complete and readable before removing the old one. A schedule change alone leaves the source index intact.
 
 ## Repository structure
 
@@ -58,36 +58,36 @@ Hybrid topics combine at most two profiles, for example algorithms (quantitative
 
 | Aspect            | ChatGPT Projects                                                   | Google NotebookLM                                                                 |
 | ----------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| Instruction limit | 8,000 characters in Project Instructions                           | 10,000 characters in Configure chat (kept at or below 8,000 for portability)      |
-| Source cap        | 5 files (Free), 25 (Plus), 40 (Pro, Team, Enterprise)              | 50 sources (Free), 100 (Google AI Plus), 300 (Google AI Pro), 500–600 (Ultra)     |
+| Instruction limit | 8,000 characters for ChatGPT or shared instructions                | 10,000 characters for NotebookLM alone                                            |
+| Source cap        | 5 (Free), 25 (Go, Plus), 40 (Edu, Pro, Business, Enterprise)       | Excluding notes, 50 (Free), 100 (Plus), 300 (Pro), 500–600 (Ultra)                |
 | Source formats    | PDF, text documents, Markdown, spreadsheets, presentations, images | PDF, Google Docs and Slides, Markdown, TXT, pasted text, web URLs, YouTube, audio |
 | Export outputs    | PDF generated in chat from the export presets                      | Markdown saved as notes or exported to Google Docs; Studio outputs                |
 | Session model     | A new chat per session; documents replaced manually in Sources     | One continuous notebook chat with per-session source selection                    |
 
-Platform limits change over time; each adapter in `plataformas/` tells the generator to confirm them against the official help.
+Check [OpenAI’s project limits](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) and [Google’s plan limits](https://support.google.com/gemininotebook/answer/16213268?hl=en) for changes. Google lists NotebookLM as Gemini Notebook in its help center and counts notes separately.
 
 ## Quick start
 
 ### ChatGPT Projects
 
-1. Create a Project and upload the subject's sources with descriptive names (syllabus, theory, practice sheets, past exams, official docs).
-2. In a new chat inside the Project, with this repository connected or its files attached, ask the generator to follow `GENERAR.md`:
+1. Create a Project and reserve two file slots for `INDICE.md` and `ROADMAP.md`. On Free, that leaves three slots for subject files. Prioritize or combine materials before uploading them with descriptive names.
+2. In a new Project chat, connect this repository or supply its setup files separately from the subject materials. Ask the generator to follow [GENERAR.md](GENERAR.md). Only subject materials belong in the index.
 
    > Sigue `GENERAR.md` del study-workbench y genera los documentos básicos de [materia o tema] para ChatGPT Projects. Objetivo: [entender / rendir / aplicar en un proyecto]. Tiempo: [lo que tengas]. Me cuesta [subtema o dificultad].
 
 3. Review the source inventory, then iterate until the three documents are final.
 4. Paste `INSTRUCCIONES.md` into the Project Instructions and upload `INDICE.md` and `ROADMAP.md` to Sources.
-5. Study in one new chat per session («empecemos día 1»). Regenerate and replace the documents when the goal or sources change.
+5. Study in one new chat per session («empecemos día 1»). When revising the roadmap, tell the tutor which sessions you completed.
 
 ### Google NotebookLM
 
 1. Create a notebook and add the subject's sources: PDFs, Google Docs, web URLs, YouTube links, or audio. For self-directed topics without course files, add 2–4 initial sources (such as official docs or reference videos) because NotebookLM grounds answers in loaded sources.
-2. Generate the documents either directly in NotebookLM (add `GENERAR.md`, `plantillas/`, one profile, and `plataformas/notebooklm.md` as temporary sources) or in ChatGPT or a coding agent with `plataforma: NotebookLM`:
+2. Generate directly in NotebookLM with `GENERAR.md`, the four templates, one profile and `plataformas/notebooklm.md` as temporary setup sources outside the index. Alternatively, use ChatGPT or a coding agent with `plataforma: NotebookLM`. Give the external generator access to the subject sources you want it to verify.
 
    > Sigue `GENERAR.md` del study-workbench y genera los documentos básicos de [materia o tema] para Google NotebookLM. Objetivo: [entender / rendir / aplicar en un proyecto]. Tiempo: [lo que tengas]. Me cuesta [subtema o dificultad].
 
 3. Paste `INSTRUCCIONES.md` into **Configure chat → Custom**.
-4. Save `INDICE.md` and `ROADMAP.md` as separate sources (**Save to note → Convert to source** from separate turns, or paste each one as its own copied-text source) and remove any temporary workbench sources.
+4. Save `INDICE.md` and `ROADMAP.md` separately with **Save to note** on two responses, or paste each as its own copied-text source. Check that both appear in Sources before removing temporary workbench files. Only [older notes still in Studio](https://support.google.com/gemininotebook/answer/16262519?hl=en) need conversion.
 5. Check only the sources for the current session (listed in `ROADMAP.md`), use **Studio** for focused study aids, and regenerate when the scope shifts.
 
 ## Quality
@@ -96,7 +96,13 @@ Platform limits change over time; each adapter in `plataformas/` tells the gener
 python scripts/validate_workbench.py
 ```
 
-`Verify` and the `CI Gate` workflow run the same zero-dependency validator, which checks required files, text and Markdown hygiene (including aligned tables and `@AGENTS.md` shims), internal links, neutral Spanish in study files, and the instruction character budget.
+The local validator and CI check required files, text and Markdown hygiene, internal links and neutral Spanish in study files. Before measuring each instruction budget, the validator checks for one language placeholder, one export placeholder and one nonempty export section per platform. CI also parses the workflow YAML with Ruby. `CI Gate` requires the `Quality` job to succeed.
+
+Run the template regression tests locally with Python’s standard library.
+
+```bash
+python -B -m unittest discover -s scripts -p "test_validate_workbench.py"
+```
 
 ## Contributions
 
